@@ -24,7 +24,6 @@ public class Main extends JFrame {
             "Pier 4"
     };
 
-    // Cumulative distance in km from Antipolo
     private static final double[] DISTANCES = {
             0.000,   // Antipolo
             2.232,   // Masinag
@@ -44,14 +43,12 @@ public class Main extends JFrame {
             19.487   // Pier 4 (estimated)
     };
 
-    // Station codes (PL = Purple Line)
     private static final String[] CODES = {
             "EXT4","PL12","PL11","PL10","PL09",
             "PL08","PL07","PL06","PL05","PL04",
             "PL03","PL02","PL01","EXT1","EXT2","EXT3"
     };
 
-    // ─── Colors ──────────────────────────────────────────────────────
     private static final Color PURPLE_DARK  = new Color(0x3B1A5E);
     private static final Color PURPLE_MID   = new Color(0x6A2FBF);
     private static final Color PURPLE_LIGHT = new Color(0xAD7EFF);
@@ -62,7 +59,6 @@ public class Main extends JFrame {
     private static final Color GREEN_OK     = new Color(0x66FFB2);
     private static final Color RED_ERR      = new Color(0xFF6680);
 
-    // ─── UI Components ───────────────────────────────────────────────
     private JComboBox<String> fromCombo;
     private JComboBox<String> toCombo;
     private JPanel resultPanel;
@@ -77,7 +73,6 @@ public class Main extends JFrame {
         setVisible(true);
     }
 
-    // ─── Build UI ────────────────────────────────────────────────────
     private void initUI() {
         JPanel root = new GradientPanel();
         root.setLayout(new BorderLayout());
@@ -90,7 +85,6 @@ public class Main extends JFrame {
         root.add(buildFooter(), BorderLayout.SOUTH);
     }
 
-    // ─── Header ──────────────────────────────────────────────────────
     private JPanel buildHeader() {
         JPanel p = new JPanel();
         p.setOpaque(false);
@@ -132,13 +126,11 @@ public class Main extends JFrame {
         return p;
     }
 
-    // ─── Center Panel ────────────────────────────────────────────────
     private JPanel buildCenter() {
         JPanel p = new JPanel();
         p.setOpaque(false);
         p.setLayout(new BoxLayout(p, BoxLayout.Y_AXIS));
 
-        // Station selectors card
         RoundedPanel card = new RoundedPanel(18, BG_CARD);
         card.setLayout(new GridBagLayout());
         card.setBorder(new EmptyBorder(22, 22, 22, 22));
@@ -148,14 +140,12 @@ public class Main extends JFrame {
         gc.fill = GridBagConstraints.HORIZONTAL;
         gc.weightx = 1.0;
 
-        // FROM
         gc.gridx = 0; gc.gridy = 0; gc.gridwidth = 2;
         card.add(sectionLabel("FROM STATION"), gc);
         gc.gridy = 1;
         fromCombo = styledCombo();
         card.add(fromCombo, gc);
 
-        // Swap button row
         gc.gridy = 2;
         gc.fill = GridBagConstraints.NONE;
         gc.anchor = GridBagConstraints.CENTER;
@@ -165,7 +155,6 @@ public class Main extends JFrame {
         swapRow.add(buildSwapButton());
         card.add(swapRow, gc);
 
-        // TO
         gc.gridy = 3;
         gc.fill = GridBagConstraints.HORIZONTAL;
         gc.insets = new Insets(0, 0, 0, 0);
@@ -175,7 +164,6 @@ public class Main extends JFrame {
         toCombo.setSelectedIndex(STATION_NAMES.length - 1);
         card.add(toCombo, gc);
 
-        // Calculate button
         gc.gridy = 5;
         gc.insets = new Insets(18, 0, 0, 0);
         card.add(buildCalcButton(), gc);
@@ -183,7 +171,6 @@ public class Main extends JFrame {
         p.add(card);
         p.add(Box.createVerticalStrut(16));
 
-        // Result card
         resultPanel = new RoundedPanel(18, new Color(0x120D24));
         resultPanel.setLayout(new GridBagLayout());
         resultPanel.setBorder(new EmptyBorder(22, 22, 22, 22));
@@ -221,7 +208,6 @@ public class Main extends JFrame {
         gc.weightx = 1.0;
         gc.gridwidth = 2;
 
-        // Direction tag
         JLabel dirLabel = new JLabel("  " + direction + "  ");
         dirLabel.setForeground(PURPLE_LIGHT);
         dirLabel.setFont(new Font("SansSerif", Font.BOLD, 9));
@@ -234,7 +220,6 @@ public class Main extends JFrame {
         gc.gridx = 0; gc.gridy = 0;
         resultPanel.add(tagRow, gc);
 
-        // Fare column
         gc.gridy = 1; gc.gridwidth = 1;
         gc.insets = new Insets(10, 0, 0, 0);
 
@@ -260,7 +245,6 @@ public class Main extends JFrame {
         fareCol.add(discLabel);
         resultPanel.add(fareCol, gc);
 
-        // Stats column
         gc.gridx = 1;
         JPanel statsCol = new JPanel();
         statsCol.setOpaque(false);
@@ -413,7 +397,6 @@ public class Main extends JFrame {
         return lbl;
     }
 
-    // ─── Action ──────────────────────────────────────────────────────
     private void onCalculate() {
         int from = fromCombo.getSelectedIndex();
         int to   = toCombo.getSelectedIndex();
@@ -433,7 +416,6 @@ public class Main extends JFrame {
         showResult(from, to);
     }
 
-    // ─── Custom Panels ───────────────────────────────────────────────
     static class GradientPanel extends JPanel {
         @Override
         protected void paintComponent(Graphics g) {
@@ -446,7 +428,6 @@ public class Main extends JFrame {
             g2.setPaint(gp);
             g2.fillRect(0, 0, getWidth(), getHeight());
 
-            // Subtle grid overlay
             g2.setColor(new Color(106, 47, 191, 30));
             g2.setStroke(new BasicStroke(0.4f));
             for (int x = 0; x < getWidth(); x += 40)
@@ -480,7 +461,6 @@ public class Main extends JFrame {
         }
     }
 
-    // ─── Main ────────────────────────────────────────────────────────
     public static void main(String[] args) {
         try {
             UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
